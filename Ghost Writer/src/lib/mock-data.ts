@@ -1,0 +1,151 @@
+import type { Post, PostAnalytics, UserProfile } from "@/types";
+
+export const MOCK_USER: UserProfile = {
+  id: "user-1",
+  email: "founder@example.com",
+  full_name: "Alex Morgan",
+  industry: "SaaS & Technology",
+  target_audience: "Founders and product leaders",
+  content_goals: "Build thought leadership on LinkedIn",
+  voice_profile: {
+    vocabulary_complexity: "moderate",
+    sentence_length: "short punchy",
+    formality_level: "professional",
+    rhetorical_devices: ["questions", "anecdotes", "lists"],
+    opinion_strength: "bold",
+    emotional_range: "passionate",
+    signature_phrases: ["Here's the thing", "Hot take", "In my experience"],
+    expertise_topics: ["product strategy", "founder mindset", "B2B SaaS", "team building"],
+    summary:
+      "A direct, founder-voice that challenges conventional wisdom with personal stories and actionable insights.",
+  },
+  onboarding_complete: true,
+  subscription_tier: "pro",
+  subscription_status: "active",
+  subscription_expires_at: null,
+  trial_ends_at: null,
+  stripe_customer_id: null,
+  is_demo: true,
+  created_at: new Date().toISOString(),
+};
+
+export const MOCK_POSTS: Post[] = [
+  {
+    id: "post-1",
+    user_id: "user-1",
+    title: "Why most product roadmaps fail",
+    content:
+      "Here's the thing about product roadmaps — they're fiction dressed as strategy.\n\nI've watched 3 startups burn 18 months building features nobody asked for. The roadmap looked beautiful. The board loved it. Customers didn't.\n\nIn my experience, the best roadmap is a conversation, not a document.\n\nWhat's the last feature you shipped that users actually requested?",
+    platform: "linkedin",
+    status: "draft",
+    topic: "product strategy",
+    voice_score: 82,
+    scheduled_at: null,
+    published_at: null,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: "post-2",
+    user_id: "user-1",
+    title: "The founder loneliness nobody talks about",
+    content:
+      "Hot take: The hardest part of being a founder isn't the product. It's the silence.\n\nWhen you can't share your doubts with your team, your investors, or your partner — who do you talk to?\n\nBuilding in public helped me. Not for vanity. For connection.",
+    platform: "linkedin",
+    status: "approved",
+    topic: "founder mindset",
+    voice_score: 91,
+    scheduled_at: null,
+    published_at: null,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: "post-3",
+    user_id: "user-1",
+    title: "B2B sales is broken",
+    content:
+      "Your SDR team is sending 200 emails a day.\nYour close rate is 2%.\n\nMath doesn't math.\n\nAuthenticity > automation. Every time.",
+    platform: "twitter",
+    status: "draft",
+    topic: "B2B SaaS",
+    voice_score: 75,
+    scheduled_at: null,
+    published_at: null,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: "post-4",
+    user_id: "user-1",
+    title: "How we scaled from 5 to 50",
+    content:
+      "In my experience, scaling a team isn't about hiring fast. It's about firing slow.\n\nWe kept 3 underperformers for 6 months too long. Cost us $400K and team morale.\n\nHire slow. Fire fast. Document everything.",
+    platform: "linkedin",
+    status: "published",
+    topic: "team building",
+    voice_score: 88,
+    scheduled_at: null,
+    published_at: new Date(Date.now() - 86400000 * 3).toISOString(),
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: "post-5",
+    user_id: "user-1",
+    title: "Stop optimizing for vanity metrics",
+    content:
+      "10K followers means nothing if 0 buy.\n\nFocus on:\n→ Reply rate\n→ Profile clicks\n→ Inbound DMs\n\nEverything else is noise.",
+    platform: "twitter",
+    status: "draft",
+    topic: "B2B SaaS",
+    voice_score: 79,
+    scheduled_at: null,
+    published_at: null,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+];
+
+export const MOCK_ANALYTICS: PostAnalytics[] = [
+  {
+    id: "a-1",
+    post_id: "post-4",
+    impressions: 12400,
+    likes: 342,
+    comments: 47,
+    profile_clicks: 89,
+    engagement_rate: 3.9,
+    fetched_at: new Date().toISOString(),
+  },
+  {
+    id: "a-2",
+    post_id: "post-1",
+    impressions: 8200,
+    likes: 198,
+    comments: 31,
+    profile_clicks: 52,
+    engagement_rate: 2.8,
+    fetched_at: new Date().toISOString(),
+  },
+];
+
+export const MOCK_STATS = {
+  postsPublishedThisMonth: 12,
+  profileViews: 3847,
+  avgEngagementRate: 3.2,
+  followerGrowth: [
+    { month: "Jan", followers: 2100 },
+    { month: "Feb", followers: 2340 },
+    { month: "Mar", followers: 2580 },
+    { month: "Apr", followers: 2890 },
+    { month: "May", followers: 3120 },
+    { month: "Jun", followers: 3450 },
+  ],
+  topTags: [
+    { tag: "founder mindset", count: 8, avgEngagement: 4.1 },
+    { tag: "product strategy", count: 6, avgEngagement: 3.5 },
+    { tag: "B2B SaaS", count: 5, avgEngagement: 2.9 },
+    { tag: "team building", count: 4, avgEngagement: 3.8 },
+  ],
+};

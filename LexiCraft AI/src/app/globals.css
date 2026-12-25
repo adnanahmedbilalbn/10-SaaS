@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: #383838;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-iron font-sans text-parchment antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-card px-6 py-3 text-sm font-semibold uppercase tracking-wide transition-all disabled:opacity-50;
+    background-color: #C9A84C;
+    color: #1C1C1C;
+    letter-spacing: 0.06em;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 24px rgba(201, 168, 76, 0.35), 0 0 0 1px #C9A84C;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-card border border-border bg-transparent px-6 py-3 text-sm font-semibold uppercase tracking-wide text-parchment transition-all disabled:opacity-50;
+    letter-spacing: 0.06em;
+  }
+
+  .btn-secondary:hover {
+    border-color: #C9A84C;
+    color: #C9A84C;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-card px-4 py-2 text-sm font-medium text-muted transition-colors hover:text-gold;
+  }
+
+  .input-field {
+    @apply w-full rounded-card border border-border bg-surface px-4 py-3 text-sm text-parchment transition-all focus:outline-none;
+  }
+
+  .input-field::placeholder {
+    color: #8A7A60;
+  }
+
+  .input-field:focus {
+    border-color: #C9A84C;
+    box-shadow: 0 0 0 1px #C9A84C;
+  }
+
+  .card {
+    @apply rounded-card border border-border bg-surface transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    border-color: rgba(201, 168, 76, 0.4);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .nav-active {
+    background-color: rgba(201, 168, 76, 0.08);
+    color: #C9A84C;
+    border-left: 2px solid #C9A84C;
+  }
+
+  .section-label {
+    @apply mb-3 inline-flex items-center gap-2 border border-gold/30 px-4 py-1 font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-gold;
+  }
+
+  .glass-nav {
+    @apply border-b backdrop-blur-xl;
+    border-color: rgba(56, 56, 56, 0.6);
+    background-color: rgba(28, 28, 28, 0.95);
+  }
+
+  .swiss-grid {
+    background-image:
+      linear-gradient(rgba(201, 168, 76, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201, 168, 76, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .gold-divider {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, #C9A84C 50%, transparent);
+  }
+
+  .authority-frame {
+    @apply relative border border-border bg-surface/50 p-8 backdrop-blur-sm;
+  }
+
+  .authority-frame::before,
+  .authority-frame::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: #C9A84C;
+    border-style: solid;
+  }
+
+  .authority-frame::before {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+  }
+
+  .authority-frame::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 2px 2px 0;
+  }
+
+  .legal-doc {
+    @apply font-serif text-parchment leading-relaxed;
+  }
+
+  .disclaimer-banner {
+    @apply border-l-2 border-gold bg-surface px-4 py-3 text-sm text-muted;
+  }
+
+  .dashboard-shell {
+    @apply min-h-screen bg-iron;
+    background-image: linear-gradient(180deg, rgba(201, 168, 76, 0.02) 0%, transparent 120px);
+  }
+
+  .sidebar-swiss {
+    @apply border-r border-border bg-[#181818];
+    background-image: linear-gradient(180deg, rgba(201, 168, 76, 0.04) 0%, transparent 200px);
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+}
+
+/* --- Landing custom cursor (pointer devices only) --- */
+@media (pointer: fine) {
+  body.landing-cursor-active .landing-page,
+  body.landing-cursor-active .landing-page * { cursor: none !important; }
+}
+@media (pointer: coarse) {
+  .landing-cursor-root { display: none !important; }
+}
+.landing-cursor-ring, .landing-cursor-dot {
+  position: fixed; top: 0; left: 0; pointer-events: none; will-change: transform;
+}
+.landing-cursor-dot { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; transition: transform 0.15s; }
+.landing-cursor-dot.is-hover { transform: scale(1.6); }
+.landing-cursor-ring {
+  width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%;
+  border: 1px solid; transition: width 0.15s, height 0.15s, margin 0.15s, opacity 0.15s;
+}
+.landing-cursor-ring.is-hover { width: 48px; height: 48px; margin: -24px 0 0 -24px; opacity: 0.9; }
+.landing-cursor-dot--lexicraft { background: #C9A84C; }
+.landing-cursor-ring--lexicraft {
+  border-color: #C9A84C;
+  box-shadow: 0 0 0 5px rgba(201, 168, 76, 0.18);
+}
+.landing-cursor-ring--lexicraft.is-hover {
+  box-shadow: 0 0 0 8px rgba(201, 168, 76, 0.25);
+}
+
+/* Full-page loader */
+.page-loader-lexicraft-scales {
+  position: relative;
+  width: 80px;
+  height: 64px;
+  animation: page-loader-balance 2s ease-in-out infinite;
+}
+.page-loader-lexicraft-pillar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 28px;
+  background: #C9A84C;
+  opacity: 0.8;
+}
+.page-loader-lexicraft-beam {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 72px;
+  height: 3px;
+  margin-left: -36px;
+  background: #C9A84C;
+  border-radius: 2px;
+  transform-origin: center;
+}
+.page-loader-lexicraft-pan {
+  position: absolute;
+  top: 14px;
+  width: 24px;
+  height: 3px;
+  background: #C9A84C;
+  border-radius: 2px;
+  opacity: 0.85;
+}
+.page-loader-lexicraft-pan::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 10px;
+  background: rgba(201, 168, 76, 0.5);
+}
+.page-loader-lexicraft-pan-left { left: 4px; }
+.page-loader-lexicraft-pan-right { right: 4px; }
+@keyframes page-loader-balance {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
